@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #faf4ea;
+  --ivory-warm: #f4e8d4;
+  --maroon: #6f1722;
+  --crimson: #8b1e2b;
+  --gold: #c69749;
+  --gold-light: #e5c37b;
+  --haldi: #e59a14;
+  --haldi-soft: #fff5d6;
+  --emerald: #1c5d4b;
+  --ink: #2d1b18;
+  --ink-muted: #65473e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-script: var(--font-script);
+  --font-sans: var(--font-sans);
+
+  --color-ivory: var(--ivory);
+  --color-ivory-warm: var(--ivory-warm);
+  --color-maroon: var(--maroon);
+  --color-crimson: var(--crimson);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-haldi: var(--haldi);
+  --color-haldi-soft: var(--haldi-soft);
+  --color-emerald: var(--emerald);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes gentle-sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.6deg) translateY(2px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes float-pulse {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateY(-6px) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-sway {
+  animation: gentle-sway 5.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-spin-slow {
+  animation: slow-spin 42s linear infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer-sweep 3.8s ease-in-out infinite;
+}
+
+.animate-float-pulse {
+  animation: float-pulse 3.2s ease-in-out infinite;
+}
+
+/* Subtle handmade silk-paper grain overlay */
+.paper-texture {
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(229, 154, 20, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 40%, rgba(139, 30, 43, 0.06), transparent 50%),
+    radial-gradient(circle at 50% 85%, rgba(198, 151, 73, 0.09), transparent 55%);
+}
+
+/* Gold metallic gradient text */
+.text-gold-foil {
+  background: linear-gradient(135deg, #9a6820 0%, #d4a652 38%, #f2d593 52%, #b07a28 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Clean touch scrolling without visible desktop scrollbar clutter */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sway,
+  .animate-spin-slow,
+  .animate-shimmer,
+  .animate-float-pulse {
+    animation: none;
+  }
 }
