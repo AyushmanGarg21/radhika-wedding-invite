@@ -1,112 +1,177 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { useRef, useState } from "react";
 import { WEDDING_DATA } from "@/data/wedding";
-import { KalashSeal, MandalaCrest } from "./Ornaments";
+import { SilkRibbonBow } from "./ribbon/SilkRibbonBow";
+import { useRibbonTimeline } from "./ribbon/useRibbonTimeline";
+
+function CornerFloral({ className }: { className: string }) {
+  return (
+    <svg
+      viewBox="0 0 96 96"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M8 6 C22 14, 34 26, 46 42 M14 4 C28 10, 48 16, 68 18"
+        stroke="#4B6A47"
+        strokeWidth="1.2"
+        strokeOpacity="0.65"
+        strokeLinecap="round"
+      />
+      <path d="M26 16 C31 10, 38 11, 37 17 C33 20, 28 19, 26 16 Z" fill="#5D7D58" fillOpacity="0.6" />
+      <path d="M46 14 C52 9, 59 11, 57 17 C52 19, 48 18, 46 14 Z" fill="#5D7D58" fillOpacity="0.55" />
+      <path d="M18 30 C12 34, 13 42, 19 41 C22 37, 21 32, 18 30 Z" fill="#5D7D58" fillOpacity="0.6" />
+      <circle cx="15" cy="14" r="6.5" fill="#9E3B4B" fillOpacity="0.72" />
+      <circle cx="15" cy="14" r="3.2" fill="#D57B8A" fillOpacity="0.85" />
+      <circle cx="34" cy="24" r="4.5" fill="#B54D5E" fillOpacity="0.65" />
+      <circle cx="58" cy="15" r="3.8" fill="#B54D5E" fillOpacity="0.6" />
+      <circle cx="24" cy="40" r="3.5" fill="#C46B7A" fillOpacity="0.55" />
+    </svg>
+  );
+}
 
 export function InvitationCover({
   isOpen,
-  onOpen,
+  onStartOpen,
+  onOpenComplete,
 }: {
   isOpen: boolean;
-  onOpen: () => void;
+  onStartOpen: () => void;
+  onOpenComplete: () => void;
 }) {
+  const [isTriggered, setIsTriggered] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  const { triggerUntie } = useRibbonTimeline({
+    containerRef,
+    onStartOpen,
+    onOpenComplete,
+  });
+
+  if (isOpen) return null;
+
+  const handleClick = () => {
+    if (isTriggered) return;
+    setIsTriggered(true);
+    triggerUntie();
+  };
+
   return (
-    <AnimatePresence>
-      {!isOpen && (
-        <motion.div
-          key="invitation-cover"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.55, delay: 0.35 }}
-          className="fixed inset-0 z-50 mx-auto flex max-w-[430px] items-center justify-center overflow-hidden shadow-2xl"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Wedding Invitation Cover"
+    <div
+      ref={containerRef}
+      className="fixed inset-0 z-50 mx-auto flex max-w-[430px] items-center justify-center overflow-hidden shadow-2xl"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Wedding Invitation Cover"
+    >
+      {/* Left Frosted Translucent Vellum Flap */}
+      <div
+        data-cover="left-door"
+        className="absolute inset-y-0 left-0 w-1/2 border-r border-white/85 bg-gradient-to-br from-[#FBF7F1]/76 via-[#F5ECE0]/66 to-[#EDE0CF]/76 shadow-[inset_-10px_0_24px_rgba(120,88,62,0.12)] backdrop-blur-lg"
+      >
+        <CornerFloral className="pointer-events-none absolute left-1 top-1 h-24 w-24" />
+        <CornerFloral className="pointer-events-none absolute bottom-1 left-1 h-24 w-24 -scale-y-100" />
+
+        {/* Satin tension pleats pinched at the ribbon knot */}
+        <svg
+          data-cover="seam-crease"
+          viewBox="0 0 180 600"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-24 opacity-75"
         >
-          {/* Left velvet door */}
-          <motion.div
-            initial={{ x: 0 }}
-            exit={{ x: "-102%" }}
-            transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
-            className="absolute inset-y-0 left-0 w-1/2 border-r border-[#D6A656]/35 bg-gradient-to-br from-[#5A111B] via-[#6F1722] to-[#470D14]"
-          >
-            <div className="pointer-events-none absolute inset-3 rounded-l-2xl border border-[#E5C37B]/25" />
-          </motion.div>
+          <path
+            d="M180 306 L92 22 M180 306 L125 65 M180 306 L106 575 M180 306 L145 525"
+            stroke="#FFFFFF"
+            strokeWidth="1.4"
+            strokeOpacity="0.68"
+          />
+          <path
+            d="M180 306 L68 112 M180 306 L82 496"
+            stroke="#D5C1AB"
+            strokeWidth="1"
+            strokeOpacity="0.38"
+          />
+        </svg>
 
-          {/* Right velvet door */}
-          <motion.div
-            initial={{ x: 0 }}
-            exit={{ x: "102%" }}
-            transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
-            className="absolute inset-y-0 right-0 w-1/2 border-l border-[#D6A656]/35 bg-gradient-to-bl from-[#5A111B] via-[#6F1722] to-[#470D14]"
-          >
-            <div className="pointer-events-none absolute inset-3 rounded-r-2xl border border-[#E5C37B]/25" />
-          </motion.div>
+        <div className="pointer-events-none absolute right-6 top-[26%] flex h-20 -translate-y-1/2 items-center">
+          <span className="font-display text-6xl font-light tracking-wide text-[#7E675C]/85">
+            R
+          </span>
+        </div>
+      </div>
 
-          {/* Ambient rotating mandala glow */}
-          <motion.div
-            exit={{ scale: 1.25, opacity: 0 }}
-            transition={{ duration: 0.5 }}
-            className="pointer-events-none absolute inset-0 flex items-center justify-center"
-          >
-            <MandalaCrest className="h-[340px] w-[340px]" color="#E5C37B" opacity={0.18} />
-          </motion.div>
+      {/* Right Frosted Translucent Vellum Flap */}
+      <div
+        data-cover="right-door"
+        className="absolute inset-y-0 right-0 w-1/2 border-l border-white/85 bg-gradient-to-bl from-[#FBF7F1]/76 via-[#F5ECE0]/66 to-[#EDE0CF]/76 shadow-[inset_10px_0_24px_rgba(120,88,62,0.12)] backdrop-blur-lg"
+      >
+        <CornerFloral className="pointer-events-none absolute right-1 top-1 h-24 w-24 -scale-x-100" />
+        <CornerFloral className="pointer-events-none absolute bottom-1 right-1 h-24 w-24 -scale-100" />
 
-          {/* Center Royal Crest Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.08 }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
-            className="relative z-10 mx-6 flex w-full flex-col items-center rounded-3xl border border-[#E5C37B]/40 bg-[#4A0E17]/75 px-6 py-9 text-center text-[#FAF4EA] shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-md"
-          >
-            <p className="text-[11px] font-medium tracking-[0.22em] text-[#F1D28E]">
-              {WEDDING_DATA.invocation}
-            </p>
+        <svg
+          data-cover="seam-crease"
+          viewBox="0 0 180 600"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 h-full w-24 opacity-75"
+        >
+          <path
+            d="M0 306 L88 22 M0 306 L55 65 M0 306 L74 575 M0 306 L35 525"
+            stroke="#FFFFFF"
+            strokeWidth="1.4"
+            strokeOpacity="0.68"
+          />
+          <path
+            d="M0 306 L112 112 M0 306 L98 496"
+            stroke="#D5C1AB"
+            strokeWidth="1"
+            strokeOpacity="0.38"
+          />
+        </svg>
 
-            <div className="mt-3 flex items-center gap-2 text-[10px] uppercase tracking-[0.28em] text-[#E5C37B]/90">
-              <span className="h-px w-6 bg-[#E5C37B]/50" />
-              <span>Shubh Vivah</span>
-              <span className="h-px w-6 bg-[#E5C37B]/50" />
-            </div>
+        <div className="pointer-events-none absolute left-6 top-[26%] flex h-20 -translate-y-1/2 items-center">
+          <span className="font-script text-6xl font-normal text-[#8B1E2B]/80">
+            S
+          </span>
+        </div>
+      </div>
 
-            <h1 className="mt-5 px-2 font-script text-[3.4rem] leading-[1.12] font-normal text-[#FFF7E8]">
-              {WEDDING_DATA.bride}
-              <span className="my-0.5 block font-cursive text-3xl text-[#F2CB78]">
-                &amp;
-              </span>
-              {WEDDING_DATA.groom}
-            </h1>
+      {/* Center Seam Invitation Header */}
+      <div
+        data-cover="header"
+        className="pointer-events-none absolute inset-x-0 top-[14%] z-10 flex flex-col items-center text-center"
+      >
+        <p className="text-[10px] font-medium tracking-[0.22em] text-[#7D4B3D]/85">
+          {WEDDING_DATA.invocation}
+        </p>
+        <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#6E564B]/85">
+          Wedding Invitation
+        </p>
+      </div>
 
-            <p className="mt-3 rounded-full border border-[#E5C37B]/35 bg-[#36080F]/65 px-4 py-1.5 font-cursive text-base tracking-wide text-[#F7DFAA]">
-              Cordially Invite You
-            </p>
+      <div
+        data-cover="header"
+        className="pointer-events-none absolute inset-x-0 top-[26%] z-10 flex h-20 -translate-y-1/2 items-center justify-center"
+      >
+        <span className="font-display text-2xl italic text-[#7E6254]/90">
+          &amp;
+        </span>
+      </div>
 
-            {/* Royal Wax Seal Open Button */}
-            <motion.button
-              type="button"
-              onClick={onOpen}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.94 }}
-              className="group relative mt-8 flex flex-col items-center focus:outline-none"
-            >
-              <span className="relative flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#F4D793]/70 bg-gradient-to-br from-[#C69749] via-[#A9752B] to-[#7D5114] shadow-[0_0_32px_rgba(229,195,123,0.42)]">
-                <span className="absolute inset-1 animate-ping rounded-full bg-[#F4D793]/25" />
-                <span className="relative flex h-20 w-20 items-center justify-center rounded-full border border-[#FFF2CE]/60 bg-[#6F1722]">
-                  <KalashSeal className="h-11 w-11 transition-transform duration-300 group-hover:scale-110" />
-                </span>
-              </span>
+      <p
+        data-cover="header"
+        className="pointer-events-none absolute inset-x-0 top-[33%] z-10 text-center font-cursive text-xl text-[#6F1722]/85"
+      >
+        {WEDDING_DATA.bride} &amp; {WEDDING_DATA.groom}
+      </p>
 
-              <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#F4D793] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#4A0E17] shadow-lg transition-colors group-hover:bg-[#FFE6AC]">
-                <Sparkles className="h-3.5 w-3.5" />
-                Open Invitation
-              </span>
-            </motion.button>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      {/* Glossy Burgundy Satin Ribbon & Bow Tied Around the Invitation */}
+      <div className="absolute inset-x-0 top-[48%] z-20">
+        <SilkRibbonBow isTriggered={isTriggered} onTrigger={handleClick} />
+      </div>
+    </div>
   );
 }

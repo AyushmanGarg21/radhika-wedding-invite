@@ -117,12 +117,12 @@ export const WEDDING_DATA = {
           subtitle: "Royal procession welcome & joyful family milni",
         },
         {
-          time: "9:00 PM",
+          time: "9:00 PM onwards",
           title: "Varmala Exchange",
           subtitle: "Floral garlands under lantern-lit arches",
         },
         {
-          time: "Around 12:00 AM",
+          time: "12:00 AM onwards",
           title: "Shubh Muhurat & Saat Phere",
           subtitle: "Seven sacred vows around the holy fire",
         },
