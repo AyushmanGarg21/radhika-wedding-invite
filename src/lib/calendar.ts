@@ -19,9 +19,7 @@ export function getGoogleCalendarUrl(ceremony: Ceremony): string {
   const start = toIcsUtc(ceremony.isoStart);
   const end = toIcsUtc(ceremony.isoEnd);
   const text = encodeURIComponent(`Radhika & Sandeep — ${ceremony.title}`);
-  const details = encodeURIComponent(
-    `${ceremony.tagline}\nDress Code: ${ceremony.dressCodeTitle} (${ceremony.dressCodeNote})`
-  );
+  const details = encodeURIComponent(ceremony.tagline);
   const location = encodeURIComponent(`${ceremony.venueName}, ${ceremony.venueAddress}`);
 
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${start}/${end}&details=${details}&location=${location}`;
@@ -31,6 +29,7 @@ export function downloadCeremonyIcs(ceremony: Ceremony): void {
   const start = toIcsUtc(ceremony.isoStart);
   const end = toIcsUtc(ceremony.isoEnd);
   const uid = `radhika-sandeep-${ceremony.id}-${ceremony.year}@weddinginvite`;
+
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -42,7 +41,7 @@ export function downloadCeremonyIcs(ceremony: Ceremony): void {
     `DTSTART:${start}`,
     `DTEND:${end}`,
     `SUMMARY:Radhika & Sandeep — ${ceremony.title}`,
-    `DESCRIPTION:${ceremony.tagline} | Dress Code: ${ceremony.dressCodeTitle}`,
+    `DESCRIPTION:${ceremony.tagline}`,
     `LOCATION:${ceremony.venueName}, ${ceremony.venueAddress}`,
     "END:VEVENT",
     "END:VCALENDAR",

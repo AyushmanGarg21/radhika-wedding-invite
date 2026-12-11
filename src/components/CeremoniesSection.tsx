@@ -2,17 +2,16 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   CalendarPlus,
   Clock,
   ExternalLink,
   MapPin,
   Navigation,
-  Shirt,
   Sparkles,
 } from "lucide-react";
-import { WEDDING_DATA, type Ceremony } from "@/data/wedding";
+import { WEDDING_DATA, type Ceremony, type CeremonyId } from "@/data/wedding";
 import { downloadCeremonyIcs, getGoogleCalendarUrl } from "@/lib/calendar";
 import { LotusDivider } from "./Ornaments";
 
@@ -51,7 +50,6 @@ const THEME_CONFIG = {
 
 function CeremonyCard({ ceremony }: { ceremony: Ceremony }) {
   const styles = THEME_CONFIG[ceremony.theme];
-  const [activeSwatch, setActiveSwatch] = useState(ceremony.swatches[0].name);
   const [calendarSaved, setCalendarSaved] = useState(false);
 
   const handleDownloadIcs = () => {
@@ -65,10 +63,10 @@ function CeremonyCard({ ceremony }: { ceremony: Ceremony }) {
   return (
     <motion.article
       id={ceremony.id}
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.65 }}
+      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -12, scale: 0.98 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
       className={`relative overflow-hidden rounded-[2rem] border ${styles.border} ${styles.cardBg} p-4 shadow-[0_18px_42px_rgba(45,27,24,0.14)]`}
     >
       {/* Ceremony Artwork Banner */}
@@ -124,14 +122,11 @@ function CeremonyCard({ ceremony }: { ceremony: Ceremony }) {
       </div>
 
       {/* Ceremony Title & Intro */}
-      <div className="mt-5 px-1 text-center">
-        <p className={`text-[11px] font-semibold uppercase tracking-[0.22em] ${styles.subtitleColor}`}>
-          {ceremony.fullDateLabel}
-        </p>
-        <h3 className={`mt-1 font-display text-3xl font-semibold ${styles.titleColor}`}>
+      <div className="mt-5 px-2 text-center">
+        <h3 className={`font-script text-[2.5rem] leading-[1.15] font-normal ${styles.titleColor}`}>
           {ceremony.title}
         </h3>
-        <p className={`mt-1.5 text-xs leading-relaxed ${styles.bodyColor}`}>
+        <p className={`mt-1.5 font-cursive text-[17px] leading-snug ${styles.bodyColor}`}>
           {ceremony.tagline}
         </p>
         <div className="mt-2">
@@ -149,9 +144,8 @@ function CeremonyCard({ ceremony }: { ceremony: Ceremony }) {
           <motion.div
             key={item.title}
             initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.4, delay: idx * 0.08 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.35, delay: idx * 0.08 }}
             className={`relative rounded-2xl border p-3 ${styles.timelineCard}`}
           >
             <span
@@ -159,7 +153,7 @@ function CeremonyCard({ ceremony }: { ceremony: Ceremony }) {
               className={`absolute -left-[18px] top-4 h-3 w-3 rounded-full ring-4 ${styles.timelineDot}`}
             />
             <div className="flex items-baseline justify-between gap-2">
-              <h4 className={`text-sm font-semibold ${styles.titleColor}`}>
+              <h4 className={`font-cursive text-lg font-bold ${styles.titleColor}`}>
                 {item.title}
               </h4>
               <span className={`shrink-0 text-[11px] font-bold ${styles.subtitleColor}`}>
@@ -173,54 +167,15 @@ function CeremonyCard({ ceremony }: { ceremony: Ceremony }) {
         ))}
       </div>
 
-      {/* Dress Code Swatches */}
-      <div className={`mt-4 rounded-2xl border p-3.5 ${styles.timelineCard}`}>
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            <Shirt className={`h-4 w-4 ${styles.subtitleColor}`} />
-            <span className={`text-xs font-semibold ${styles.titleColor}`}>
-              {ceremony.dressCodeTitle}
-            </span>
-          </div>
-          <span className={`text-[10px] font-medium ${styles.subtitleColor}`}>
-            {activeSwatch}
-          </span>
-        </div>
-        <p className={`mt-1 text-[11px] leading-relaxed ${styles.bodyColor} opacity-90`}>
-          {ceremony.dressCodeNote}
-        </p>
-        <div className="mt-2.5 flex items-center gap-2.5">
-          {ceremony.swatches.map((swatch) => {
-            const isSelected = activeSwatch === swatch.name;
-            return (
-              <button
-                key={swatch.name}
-                type="button"
-                onClick={() => setActiveSwatch(swatch.name)}
-                aria-label={`Attire shade ${swatch.name}`}
-                className={`h-7 w-7 rounded-full border-2 transition-transform ${
-                  isSelected
-                    ? "scale-110 border-white ring-2 ring-[#C69749]"
-                    : "border-white/70 opacity-85 hover:opacity-100"
-                }`}
-                style={{ backgroundColor: swatch.hex }}
-              />
-            );
-          })}
-        </div>
-      </div>
-
       {/* Venue Address, Maps & Calendar Actions */}
-      <div className={`mt-3 rounded-2xl border p-3.5 text-xs ${styles.timelineCard}`}>
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex items-start gap-2">
-            <MapPin className={`mt-0.5 h-4 w-4 shrink-0 ${styles.subtitleColor}`} />
-            <div>
-              <p className={`font-semibold ${styles.titleColor}`}>{ceremony.venueName}</p>
-              <p className={`mt-0.5 text-[11px] leading-relaxed ${styles.bodyColor} opacity-90`}>
-                {ceremony.venueAddress}
-              </p>
-            </div>
+      <div className={`mt-4 rounded-2xl border p-3.5 text-xs ${styles.timelineCard}`}>
+        <div className="flex items-start gap-2">
+          <MapPin className={`mt-0.5 h-4 w-4 shrink-0 ${styles.subtitleColor}`} />
+          <div>
+            <p className={`font-semibold ${styles.titleColor}`}>{ceremony.venueName}</p>
+            <p className={`mt-0.5 text-[11px] leading-relaxed ${styles.bodyColor} opacity-90`}>
+              {ceremony.venueAddress}
+            </p>
           </div>
         </div>
 
@@ -259,44 +214,42 @@ function CeremonyCard({ ceremony }: { ceremony: Ceremony }) {
   );
 }
 
-export type CeremonyFilter = "all" | "haldi" | "wedding";
-
 export function CeremoniesSection({
-  filter,
-  onFilterChange,
+  selectedCeremony,
+  onSelectCeremony,
 }: {
-  filter: CeremonyFilter;
-  onFilterChange: (next: CeremonyFilter) => void;
+  selectedCeremony: CeremonyId;
+  onSelectCeremony: (next: CeremonyId) => void;
 }) {
-  const visibleCeremonies =
-    filter === "all"
-      ? WEDDING_DATA.ceremonies
-      : WEDDING_DATA.ceremonies.filter((c) => c.id === filter);
+  const activeCeremony =
+    WEDDING_DATA.ceremonies.find((c) => c.id === selectedCeremony) ??
+    WEDDING_DATA.ceremonies[0];
 
   return (
     <section id="ceremonies" className="px-5 py-6">
       <div className="text-center">
-        <p className="font-script text-3xl text-[#8B1E2B]">Wedding Celebrations</p>
-        <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#3B1814]">
+        <p className="font-script text-[2.3rem] leading-tight text-[#8B1E2B]">
+          Wedding Celebrations
+        </p>
+        <h2 className="mt-0.5 font-cursive text-2xl font-bold text-[#3B1814]">
           Two Days of Love &amp; Tradition
         </h2>
 
-        {/* Segmented Filter */}
+        {/* Two-Tab Ceremony Switcher: Haldi vs Shadi */}
         <div className="mt-4 inline-flex rounded-full border border-[#C69749]/40 bg-[#FFFBF2] p-1 shadow-sm">
           {(
             [
-              { id: "all", label: "Both Days" },
-              { id: "haldi", label: "25 Jan · Haldi" },
-              { id: "wedding", label: "27 Jan · Shadi" },
+              { id: "haldi", label: "Haldi & Mehendi" },
+              { id: "wedding", label: "Shadi" },
             ] as const
           ).map((tab) => {
-            const active = filter === tab.id;
+            const active = selectedCeremony === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => onFilterChange(tab.id)}
-                className={`relative rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                onClick={() => onSelectCeremony(tab.id)}
+                className={`relative rounded-full px-5 py-2 text-xs font-semibold transition-colors ${
                   active ? "text-[#FAF4EA]" : "text-[#5C4038]"
                 }`}
               >
@@ -314,10 +267,10 @@ export function CeremoniesSection({
         </div>
       </div>
 
-      <div className="mt-5 space-y-6">
-        {visibleCeremonies.map((ceremony) => (
-          <CeremonyCard key={ceremony.id} ceremony={ceremony} />
-        ))}
+      <div className="mt-5">
+        <AnimatePresence mode="wait">
+          <CeremonyCard key={activeCeremony.id} ceremony={activeCeremony} />
+        </AnimatePresence>
       </div>
     </section>
   );

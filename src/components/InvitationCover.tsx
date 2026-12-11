@@ -72,19 +72,17 @@ export function InvitationCover({
               <span className="h-px w-6 bg-[#E5C37B]/50" />
             </div>
 
-            <h1 className="mt-5 font-display text-5xl font-semibold tracking-wide text-[#FFF7E8]">
+            <h1 className="mt-5 px-2 font-script text-[3.4rem] leading-[1.12] font-normal text-[#FFF7E8]">
               {WEDDING_DATA.bride}
-              <span className="mx-2 block font-script text-3xl font-normal text-[#F2CB78]">
+              <span className="my-0.5 block font-cursive text-3xl text-[#F2CB78]">
                 &amp;
               </span>
               {WEDDING_DATA.groom}
             </h1>
 
-            <div className="mt-5 flex items-center gap-2.5 rounded-full border border-[#E5C37B]/35 bg-[#36080F]/65 px-4 py-1.5 text-xs tracking-wider text-[#F7DFAA]">
-              <span>25 Jan · Haldi</span>
-              <span className="text-[#E5C37B]">•</span>
-              <span>27 Jan · Shadi</span>
-            </div>
+            <p className="mt-3 rounded-full border border-[#E5C37B]/35 bg-[#36080F]/65 px-4 py-1.5 font-cursive text-base tracking-wide text-[#F7DFAA]">
+              Cordially Invite You
+            </p>
 
             {/* Royal Wax Seal Open Button */}
             <motion.button

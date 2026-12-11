@@ -21,8 +21,10 @@ export function CoupleSection() {
         </div>
 
         <div className="relative text-center">
-          <p className="font-script text-3xl text-[#8B1E2B]">Our Forever Begins</p>
-          <h2 className="mt-1 font-display text-2xl font-semibold tracking-wide text-[#3B1814]">
+          <p className="font-script text-[2.2rem] leading-tight text-[#8B1E2B]">
+            Our Forever Begins
+          </p>
+          <h2 className="mt-0.5 font-cursive text-2xl font-bold text-[#3B1814]">
             The Bride &amp; The Groom
           </h2>
           <div className="mt-2">
@@ -58,7 +60,7 @@ export function CoupleSection() {
           </div>
         </motion.div>
 
-        <p className="mt-5 text-center font-display text-[17px] italic leading-relaxed text-[#4E2F29]">
+        <p className="mt-5 text-center font-cursive text-[21px] leading-relaxed text-[#4E2F29]">
           &ldquo;{WEDDING_DATA.coupleStoryCaption}&rdquo;
         </p>
 

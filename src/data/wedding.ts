@@ -6,11 +6,6 @@ export interface ScheduleItem {
   subtitle: string;
 }
 
-export interface AttireSwatch {
-  name: string;
-  hex: string;
-}
-
 export interface Ceremony {
   id: CeremonyId;
   dayNumber: string;
@@ -30,19 +25,13 @@ export interface Ceremony {
   image: string;
   imageAlt: string;
   theme: "haldi" | "wedding";
-  dressCodeTitle: string;
-  dressCodeNote: string;
-  swatches: AttireSwatch[];
   schedule: ScheduleItem[];
 }
 
-export interface BlessingNote {
-  id: string;
-  name: string;
-  relation: string;
-  message: string;
-  ceremonies: string;
-}
+const HALDI_ADDRESS = "Gaikwad Pada, Ambernath East 421501";
+const HALDI_MAP_QUERY = encodeURIComponent(
+  "JP Symphony, Gaikwad Pada, Ambernath East, Maharashtra 421501"
+);
 
 const CRYSTAL_LAWN_ADDRESS =
   "Chandranagar Soc, Tank Rd, opp. Axis Bank Branch, near Lal Bahadur Shastri Marg, Valmik Nagar, Bhandup West, Mumbai, Maharashtra 400078";
@@ -63,9 +52,10 @@ export const WEDDING_DATA = {
     "Together with our families, we joyfully invite you to celebrate the sacred union of our hearts — from sunlit Haldi & Mehendi festivities to starlit vows of Shadi.",
   coupleStoryCaption:
     "Two souls, endless laughter, and a lifetime of togetherness beginning this January.",
-  venueCity: "Crystal Lawn, Bhandup West, Mumbai",
-  venueShort: "Crystal Lawn · Bhandup West, Mumbai",
-  rsvpDeadline: "Kindly RSVP by January 18, 2027",
+  venueShort: "Ambernath East · Bhandup West, Mumbai",
+  honoredGuestNote:
+    "No celebration is complete without the warmth, smiles, and blessings of those we hold dear. We eagerly await your gracious presence as we begin this beautiful new chapter together.",
+  honoredGuestClosing: "With love, Radhika, Sandeep & Families",
   ceremonies: [
     {
       id: "haldi",
@@ -80,31 +70,18 @@ export const WEDDING_DATA = {
       hindiTag: "शुभ हल्दी व मेहंदी",
       tagline: "Golden turmeric blessings by day & henna melodies by evening",
       timeRange: "Haldi 2:00 PM · Mehendi 7:00 PM",
-      venueName: "Crystal Lawn",
-      venueAddress: CRYSTAL_LAWN_ADDRESS,
-      mapQuery: CRYSTAL_LAWN_MAP_QUERY,
+      venueName: "JP Symphony",
+      venueAddress: HALDI_ADDRESS,
+      mapQuery: HALDI_MAP_QUERY,
       image: "/images/haldi-ceremony.jpg",
       imageAlt:
         "Antique brass urli filled with golden turmeric paste, fresh marigolds, and sunlit courtyard garlands for the Haldi ceremony",
       theme: "haldi",
-      dressCodeTitle: "Marigold & Mehendi Hues",
-      dressCodeNote: "Mustard yellow, marigold saffron, emerald green, or ivory silks",
-      swatches: [
-        { name: "Haldi Gold", hex: "#F0A500" },
-        { name: "Marigold", hex: "#E66C1F" },
-        { name: "Mehendi Green", hex: "#1C5D4B" },
-        { name: "Ivory Cream", hex: "#F7EFE0" },
-      ],
       schedule: [
         {
           time: "2:00 PM onwards",
           title: "Haldi Ceremony",
           subtitle: "Sacred turmeric blessings, floral showers & joyful melodies",
-        },
-        {
-          time: "4:30 PM",
-          title: "Phoolon Ki Holi & High Tea",
-          subtitle: "Marigold petals & festive courtyard refreshments",
         },
         {
           time: "7:00 PM onwards",
@@ -121,7 +98,7 @@ export const WEDDING_DATA = {
       weekday: "Wednesday",
       fullDateLabel: "Wednesday, 27th January 2027",
       isoStart: "2027-01-27T20:00:00+05:30",
-      isoEnd: "2027-01-28T01:00:00+05:30",
+      isoEnd: "2027-01-28T02:00:00+05:30",
       title: "Shadi — The Wedding",
       hindiTag: "शुभ विवाह",
       tagline: "Sacred vows under the starlit mandap & grand wedding celebration",
@@ -133,14 +110,6 @@ export const WEDDING_DATA = {
       imageAlt:
         "Illuminated royal Indian wedding mandap decorated with crimson roses, white jasmine garlands, brass diyas, and sacred havan fire under a starry night sky",
       theme: "wedding",
-      dressCodeTitle: "Royal Festive Traditional",
-      dressCodeNote: "Sindoor crimson, antique gold, jewel emerald, or classic silk ensembles",
-      swatches: [
-        { name: "Sindoor Crimson", hex: "#8B1E2B" },
-        { name: "Antique Gold", hex: "#C8963E" },
-        { name: "Peacock Emerald", hex: "#1B5E4A" },
-        { name: "Champagne Silk", hex: "#EFE0C6" },
-      ],
       schedule: [
         {
           time: "8:00 PM onwards",
@@ -153,39 +122,11 @@ export const WEDDING_DATA = {
           subtitle: "Floral garlands under lantern-lit arches",
         },
         {
-          time: "9:45 PM",
+          time: "Around 12:00 AM",
           title: "Shubh Muhurat & Saat Phere",
           subtitle: "Seven sacred vows around the holy fire",
-        },
-        {
-          time: "10:30 PM",
-          title: "Grand Wedding Dinner",
-          subtitle: "Ashirwad, music & celebratory banquet",
         },
       ],
     },
   ] satisfies Ceremony[],
-  initialBlessings: [
-    {
-      id: "blessing-1",
-      name: "Meera & Rajesh",
-      relation: "Family",
-      message: "Wishing Radhika and Sandeep a lifetime luminous with love, laughter, and grace.",
-      ceremonies: "Haldi, Mehendi & Shadi",
-    },
-    {
-      id: "blessing-2",
-      name: "Ananya Verma",
-      relation: "Bride's Best Friend",
-      message: "Cannot wait for Haldi & Mehendi on the 25th and celebrating Shadi on the 27th!",
-      ceremonies: "Haldi, Mehendi & Shadi",
-    },
-    {
-      id: "blessing-3",
-      name: "Vikram & Priya",
-      relation: "Groom's Cousins",
-      message: "Counting down the days to celebrate our favorite couple in Mumbai!",
-      ceremonies: "Shadi",
-    },
-  ] satisfies BlessingNote[],
 } as const;

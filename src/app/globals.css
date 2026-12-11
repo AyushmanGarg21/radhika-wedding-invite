@@ -17,6 +17,7 @@
 @theme inline {
   --font-display: var(--font-display);
   --font-script: var(--font-script);
+  --font-cursive: var(--font-cursive);
   --font-sans: var(--font-sans);
 
   --color-ivory: var(--ivory);

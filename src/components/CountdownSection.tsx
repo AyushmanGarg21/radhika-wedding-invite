@@ -47,14 +47,15 @@ export function CountdownSection() {
   ];
 
   return (
-    <section id="countdown" className="px-5 py-6">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.6 }}
-        className="relative overflow-hidden rounded-3xl border border-[#C69749]/35 bg-gradient-to-b from-[#6F1722] to-[#4A0E17] p-5 text-center text-[#FAF4EA] shadow-[0_14px_34px_rgba(74,14,23,0.22)]"
-      >
+    <motion.section
+      id="countdown"
+      initial={{ opacity: 0, height: 0, y: 12 }}
+      animate={{ opacity: 1, height: "auto", y: 0 }}
+      exit={{ opacity: 0, height: 0 }}
+      transition={{ duration: 0.55, ease: "easeOut" }}
+      className="overflow-hidden px-5 py-3"
+    >
+      <div className="relative overflow-hidden rounded-3xl border border-[#C69749]/35 bg-gradient-to-b from-[#6F1722] to-[#4A0E17] p-5 text-center text-[#FAF4EA] shadow-[0_14px_34px_rgba(74,14,23,0.22)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#E59A14]/15 blur-2xl"
@@ -64,7 +65,7 @@ export function CountdownSection() {
           Counting Down The Moments
         </p>
 
-        {/* Interactive Ceremony Target Toggle */}
+        {/* Ceremony Target Toggle */}
         <div className="mx-auto mt-3 inline-flex rounded-full border border-[#E5C37B]/25 bg-[#360910]/80 p-1">
           {WEDDING_DATA.ceremonies.map((ceremony) => {
             const active = ceremony.id === target;
@@ -73,7 +74,7 @@ export function CountdownSection() {
                 key={ceremony.id}
                 type="button"
                 onClick={() => setTarget(ceremony.id)}
-                className={`relative rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                className={`relative rounded-full px-4 py-1.5 text-[11px] font-semibold transition-colors ${
                   active ? "text-[#4A0E17]" : "text-[#F3DFB8]/80 hover:text-white"
                 }`}
               >
@@ -85,7 +86,7 @@ export function CountdownSection() {
                   />
                 )}
                 <span className="relative z-10">
-                  {ceremony.dayNumber} Jan · {ceremony.id === "haldi" ? "Haldi" : "Shadi"}
+                  {ceremony.id === "haldi" ? "Haldi & Mehendi" : "Shadi"}
                 </span>
               </button>
             );
@@ -118,12 +119,12 @@ export function CountdownSection() {
           ))}
         </div>
 
-        <p className="mt-3 text-[11px] text-[#F2DFC0]/85">
+        <p className="mt-3 font-cursive text-base text-[#F2DFC0]/90">
           {timeLeft?.isPast
             ? `Celebrations for ${selectedCeremony.title} are underway!`
-            : `Until ${selectedCeremony.title} · ${selectedCeremony.fullDateLabel}`}
+            : `Until ${selectedCeremony.title}`}
         </p>
-      </motion.div>
-    </section>
+      </div>
+    </motion.section>
   );
 }

@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Great_Vibes, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Dancing_Script,
+  Great_Vibes,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -17,6 +22,13 @@ const greatVibes = Great_Vibes({
   display: "swap",
 });
 
+const dancingScript = Dancing_Script({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cursive",
+  display: "swap",
+});
+
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -27,11 +39,11 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Radhika & Sandeep | Shubh Vivah — Jan 25 & 27, 2027",
   description:
-    "You are warmly invited to celebrate the wedding of Radhika & Sandeep at Crystal Lawn, Bhandup West, Mumbai. Haldi & Mehendi on January 25, 2027 and Shadi on January 27, 2027.",
+    "You are warmly invited to celebrate the wedding of Radhika & Sandeep. Haldi & Mehendi on January 25, 2027 at JP Symphony, Ambernath East and Shadi on January 27, 2027 at Crystal Lawn, Bhandup West, Mumbai.",
   openGraph: {
     title: "Radhika & Sandeep — Wedding Invitation",
     description:
-      "Haldi (2:00 PM) & Mehendi (7:00 PM) on 25th Jan · Shadi (8:00 PM) on 27th Jan 2027 · Crystal Lawn, Mumbai",
+      "Haldi (2:00 PM) & Mehendi (7:00 PM) on 25th Jan at JP Symphony · Shadi (8:00 PM) on 27th Jan 2027 at Crystal Lawn, Mumbai",
     type: "website",
   },
 };
@@ -47,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${greatVibes.variable} ${plusJakarta.variable} h-full scroll-smooth antialiased`}
+      className={`${cormorant.variable} ${greatVibes.variable} ${dancingScript.variable} ${plusJakarta.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full bg-[#1C0B0E] text-[#2D1B18] font-sans selection:bg-[#E59A14]/30 selection:text-[#6F1722]">
         {children}
