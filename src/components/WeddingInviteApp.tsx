@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Volume2, VolumeX } from "lucide-react";
+import { ChevronDown, Lock, Volume2, VolumeX } from "lucide-react";
 import { WEDDING_DATA, type CeremonyId } from "@/data/wedding";
 import { weddingAudio } from "@/lib/audio";
 import { ButterflyLayer } from "./ButterflyLayer";
@@ -61,9 +61,10 @@ export function WeddingInviteApp() {
     });
   }, []);
 
-  // Lock page scrolling during the opening cover and until the scratch card is revealed
+  // Lock page scrolling ONLY while the closed cover gate is active;
+  // once opened, allow scrolling freely down to the scratch card (and unlock below once scratched).
   useEffect(() => {
-    if (datesRevealed) return;
+    if (inviteOpen) return;
 
     const prevHtmlOverflow = document.documentElement.style.overflow;
     const prevBodyOverflow = document.body.style.overflow;
@@ -79,7 +80,7 @@ export function WeddingInviteApp() {
       document.body.style.overflow = prevBodyOverflow;
       document.body.style.overscrollBehavior = prevBodyOverscroll;
     };
-  }, [datesRevealed]);
+  }, [inviteOpen]);
 
   useEffect(() => {
     weddingAudio.preload();
@@ -88,20 +89,16 @@ export function WeddingInviteApp() {
     };
   }, []);
 
-  const scrollLocked = !datesRevealed;
-
   return (
     <div
       className={`relative w-full bg-[radial-gradient(circle_at_top,_#4A1219_0%,_#24070B_55%,_#150406_100%)] ${
-        scrollLocked
-          ? "h-dvh overflow-hidden overscroll-none touch-none sm:py-4"
-          : "min-h-dvh sm:py-4"
+        !inviteOpen ? "h-dvh overflow-hidden sm:py-4" : "min-h-dvh sm:py-4"
       }`}
     >
       {/* Centered Mobile-Only Optimized Viewport Canvas */}
       <div
         className={`paper-texture relative mx-auto w-full max-w-[430px] bg-[#FAF4EA] shadow-[0_0_80px_rgba(0,0,0,0.65)] sm:rounded-[2.4rem] sm:border sm:border-[#C69749]/40 ${
-          scrollLocked
+          !inviteOpen
             ? "h-full overflow-hidden sm:h-[calc(100dvh-2rem)]"
             : "min-h-dvh overflow-x-clip pb-8 sm:min-h-[calc(100dvh-2rem)]"
         }`}
@@ -135,72 +132,73 @@ export function WeddingInviteApp() {
           animate={{ scale: inviteOpen ? 1 : 0.965 }}
           transition={{ duration: 0.9, ease: "easeOut" }}
         >
-          {/* First Screen Locked Group: Hero + Gold Foil Scratch Card */}
-          <div
-            className={
-              scrollLocked
-                ? "flex h-dvh flex-col justify-evenly pb-2 sm:h-[calc(100dvh-2rem)]"
-                : ""
-            }
-          >
-            <HeroSection />
+          {/* Scrollable down to the Scratch Card */}
+          <HeroSection onJumpToScratch={() => handleJumpToSection("scratch-reveal")} />
 
-            <ScratchDateReveal
-              revealed={datesRevealed}
-              onReveal={() => {
-                setDatesRevealed(true);
-                triggerBurst();
-              }}
-              onReset={() => setDatesRevealed(false)}
-              onSelectCeremony={(id) => handleJumpToSection(id)}
-            />
+          <ScratchDateReveal
+            revealed={datesRevealed}
+            onReveal={() => {
+              setDatesRevealed(true);
+              triggerBurst();
+            }}
+            onReset={() => setDatesRevealed(false)}
+            onSelectCeremony={(id) => handleJumpToSection(id)}
+          />
 
-            {datesRevealed && (
-              <div className="flex justify-center pt-1">
-                <button
-                  type="button"
-                  onClick={() => handleJumpToSection("countdown")}
-                  aria-label="Continue to invitation details"
-                  className="rounded-full p-1 text-[#C69749]"
-                >
-                  <ChevronDown className="h-5 w-5 animate-bounce" />
-                </button>
-              </div>
-            )}
-          </div>
+          {/* Visual lock seal at bottom of page until card is scratched */}
+          {!datesRevealed && (
+            <div className="flex flex-col items-center justify-center px-6 pb-8 text-center text-[#8B6A46]">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#C69749]/40 bg-[#FFFBF2]">
+                <Lock className="h-3.5 w-3.5 text-[#C69749]" />
+              </span>
+            </div>
+          )}
 
+          {/* Unlocked smoothly once the Scratch Card is scratched */}
           <AnimatePresence>
-            {datesRevealed && <CountdownSection />}
+            {datesRevealed && (
+              <motion.div
+                key="unlocked-invite"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
+                transition={{ duration: 0.65, ease: "easeOut" }}
+              >
+                <div className="-mt-4 mb-2 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => handleJumpToSection("countdown")}
+                    aria-label="Continue to invitation details"
+                    className="rounded-full p-1 text-[#C69749]"
+                  >
+                    <ChevronDown className="h-5 w-5 animate-bounce" />
+                  </button>
+                </div>
+
+                <CountdownSection />
+                <CoupleSection />
+                <CeremoniesSection
+                  selectedCeremony={selectedCeremony}
+                  onSelectCeremony={setSelectedCeremony}
+                />
+                <HonoredGuestSection />
+
+                <footer className="mt-2 px-6 pb-8 pt-2 text-center">
+                  <LotusDivider tone="gold" />
+                  <p className="mt-4 font-script text-4xl text-[#8B1E2B]">
+                    {WEDDING_DATA.bride} &amp; {WEDDING_DATA.groom}
+                  </p>
+                  <p className="mt-1 font-cursive text-base text-[#65473E]">
+                    With Love &amp; Blessings
+                  </p>
+                  <p className="mt-1.5 text-[11px] text-[#8B6A46]">
+                    {WEDDING_DATA.venueShort}
+                  </p>
+                </footer>
+              </motion.div>
+            )}
           </AnimatePresence>
-
-          {/* Locked until scratch card is revealed */}
-          <div inert={scrollLocked} aria-hidden={scrollLocked}>
-            <CoupleSection />
-            <CeremoniesSection
-              selectedCeremony={selectedCeremony}
-              onSelectCeremony={setSelectedCeremony}
-            />
-            <HonoredGuestSection />
-          </div>
         </motion.main>
-
-        {/* Closing Blessings Footer */}
-        <footer
-          inert={scrollLocked}
-          aria-hidden={scrollLocked}
-          className="mt-2 px-6 pb-8 pt-2 text-center"
-        >
-          <LotusDivider tone="gold" />
-          <p className="mt-4 font-script text-4xl text-[#8B1E2B]">
-            {WEDDING_DATA.bride} &amp; {WEDDING_DATA.groom}
-          </p>
-          <p className="mt-1 font-cursive text-base text-[#65473E]">
-            With Love &amp; Blessings
-          </p>
-          <p className="mt-1.5 text-[11px] text-[#8B6A46]">
-            {WEDDING_DATA.venueShort}
-          </p>
-        </footer>
       </div>
     </div>
   );

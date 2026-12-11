@@ -160,7 +160,7 @@ export function ScratchDateReveal({
 
     const rect = container.getBoundingClientRect();
     const width = Math.max(260, Math.round(rect.width));
-    const height = Math.max(148, Math.round(rect.height));
+    const height = Math.max(176, Math.round(rect.height));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     sizeRef.current = { width, height };
@@ -420,21 +420,21 @@ export function ScratchDateReveal({
   };
 
   return (
-    <section id="scratch-reveal" className="px-5 py-2.5">
+    <section id="scratch-reveal" className="px-5 pb-10 pt-4">
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.6 }}
-        className="relative overflow-hidden rounded-[1.75rem] border border-[#C69749]/45 bg-[#FFFDF8] p-3.5 shadow-[0_12px_34px_rgba(92,64,56,0.1)]"
+        className="relative overflow-hidden rounded-[2rem] border border-[#C69749]/45 bg-[#FFFDF8] p-4 shadow-[0_12px_34px_rgba(92,64,56,0.1)]"
       >
         <div className="flex items-center justify-between px-1">
           <div className="w-7" />
           <div className="text-center">
-            <p className="font-script text-[1.95rem] leading-tight text-[#8B1E2B]">
+            <p className="font-script text-[2.2rem] leading-tight text-[#8B1E2B]">
               Shubh Muhurat
             </p>
-            <h2 className="font-cursive text-lg font-bold text-[#3B1814]">
+            <h2 className="font-cursive text-xl font-bold text-[#3B1814]">
               Save The Dates
             </h2>
           </div>
@@ -455,14 +455,14 @@ export function ScratchDateReveal({
           )}
         </div>
 
-        <div className="mb-2 mt-0.5">
+        <div className="mb-3 mt-1">
           <LotusDivider tone="gold" />
         </div>
 
         {/* Recessed Scratch Card Container */}
         <div
           ref={containerRef}
-          className="relative h-[156px] w-full overflow-hidden rounded-2xl border-2 border-[#C69749]/60 bg-gradient-to-br from-[#FFFDF7] via-[#FBF0DA] to-[#F4DFBA] shadow-[inset_0_3px_12px_rgba(92,50,18,0.16)]"
+          className="relative h-[184px] w-full overflow-hidden rounded-2xl border-2 border-[#C69749]/60 bg-gradient-to-br from-[#FFFDF7] via-[#FBF0DA] to-[#F4DFBA] shadow-[inset_0_3px_12px_rgba(92,50,18,0.16)]"
         >
           {/* Underlying Revealed Dates Layer */}
           <div className="grid h-full grid-cols-2 divide-x divide-[#C69749]/35">
