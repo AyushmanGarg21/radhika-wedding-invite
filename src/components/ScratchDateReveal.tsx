@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { CalendarHeart, RotateCcw, Sparkles } from "lucide-react";
-import type { CeremonyId } from "@/data/wedding";
+import { RotateCcw, Sparkles } from "lucide-react";
 import { LotusDivider } from "./Ornaments";
 
 interface FoilFlake {
@@ -66,73 +65,59 @@ function paintBrushedGoldFoil(
   ctx.strokeRect(13, 13, width - 26, height - 26);
   ctx.setLineDash([]);
 
-  // Center vertical divider embossing
-  ctx.strokeStyle = "rgba(104, 58, 14, 0.22)";
-  ctx.lineWidth = 1;
+  // Centered single embossed gold coin medallion for Shadi
+  const cx = width * 0.5;
+  const cy = height * 0.5;
+  const r = Math.min(width * 0.24, height * 0.4);
+
+  const coinGrad = ctx.createRadialGradient(
+    cx - r * 0.3,
+    cy - r * 0.3,
+    r * 0.1,
+    cx,
+    cy,
+    r
+  );
+  coinGrad.addColorStop(0, "rgba(255, 247, 214, 0.5)");
+  coinGrad.addColorStop(0.65, "rgba(214, 159, 64, 0.24)");
+  coinGrad.addColorStop(1, "rgba(122, 74, 16, 0.3)");
+
+  ctx.fillStyle = coinGrad;
   ctx.beginPath();
-  ctx.moveTo(width / 2, 24);
-  ctx.lineTo(width / 2, height - 24);
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(104, 58, 14, 0.36)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.stroke();
 
-  // Two embossed coin medallions on the foil
-  const centers = [
-    { x: width * 0.26, label: "Haldi & Mehendi" },
-    { x: width * 0.74, label: "Shadi" },
-  ];
+  ctx.setLineDash([2.5, 3]);
+  ctx.strokeStyle = "rgba(255, 249, 224, 0.7)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r - 6, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
 
-  centers.forEach(({ x, label }) => {
-    const cy = height * 0.5;
-    const r = Math.min(width * 0.19, height * 0.36);
-
-    const coinGrad = ctx.createRadialGradient(
-      x - r * 0.3,
-      cy - r * 0.3,
-      r * 0.1,
-      x,
-      cy,
-      r
-    );
-    coinGrad.addColorStop(0, "rgba(255, 247, 214, 0.45)");
-    coinGrad.addColorStop(0.65, "rgba(214, 159, 64, 0.22)");
-    coinGrad.addColorStop(1, "rgba(122, 74, 16, 0.28)");
-
-    ctx.fillStyle = coinGrad;
-    ctx.beginPath();
-    ctx.arc(x, cy, r, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = "rgba(104, 58, 14, 0.35)";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(x, cy, r, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.setLineDash([2.5, 3]);
-    ctx.strokeStyle = "rgba(255, 249, 224, 0.65)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(x, cy, r - 6, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    ctx.fillStyle = "rgba(77, 24, 16, 0.72)";
-    ctx.font = "600 13px Georgia, serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(label, x, cy);
-  });
+  ctx.fillStyle = "rgba(77, 24, 16, 0.78)";
+  ctx.font = "600 15px Georgia, serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("Wedding", cx, cy);
 }
 
 export function ScratchDateReveal({
   revealed,
   onReveal,
   onReset,
-  onSelectCeremony,
+  onSelectShadi,
 }: {
   revealed: boolean;
   onReveal: () => void;
   onReset: () => void;
-  onSelectCeremony: (id: CeremonyId) => void;
+  onSelectShadi: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const foilCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -216,7 +201,7 @@ export function ScratchDateReveal({
       for (const f of flakesRef.current) {
         f.x += f.vx;
         f.y += f.vy;
-        f.vy += 0.22; // gravity
+        f.vy += 0.22;
         f.vx *= 0.985;
         f.angle += f.spin;
         f.life += 1;
@@ -290,7 +275,7 @@ export function ScratchDateReveal({
 
     let totalSamples = 0;
     let clearedSamples = 0;
-    const stride = 24; // sample every 6th pixel across RGBA buffer
+    const stride = 24;
 
     for (let i = 3; i < data.length; i += stride) {
       totalSamples += 1;
@@ -300,48 +285,42 @@ export function ScratchDateReveal({
     if (totalSamples > 0 && clearedSamples / totalSamples >= 0.44) {
       revealedRef.current = true;
       const { width, height } = sizeRef.current;
-      spawnFoilFlakes(width * 0.28, height * 0.5, 14);
-      spawnFoilFlakes(width * 0.72, height * 0.5, 14);
+      spawnFoilFlakes(width * 0.5, height * 0.5, 22);
       onReveal();
     }
   }, [onReveal, spawnFoilFlakes]);
 
-  const punchScratchAt = useCallback(
-    (x: number, y: number) => {
-      const canvas = foilCanvasRef.current;
-      const ctx = canvas?.getContext("2d");
-      if (!ctx) return;
+  const punchScratchAt = useCallback((x: number, y: number) => {
+    const canvas = foilCanvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!ctx) return;
 
-      ctx.save();
-      ctx.globalCompositeOperation = "destination-out";
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
 
-      // Soft core + slightly ragged micro-satellites for authentic foil scraping
-      const radius = 21;
-      const grad = ctx.createRadialGradient(x, y, radius * 0.35, x, y, radius);
-      grad.addColorStop(0, "rgba(0, 0, 0, 1)");
-      grad.addColorStop(0.75, "rgba(0, 0, 0, 0.92)");
-      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-      ctx.fillStyle = grad;
+    const radius = 21;
+    const grad = ctx.createRadialGradient(x, y, radius * 0.35, x, y, radius);
+    grad.addColorStop(0, "rgba(0, 0, 0, 1)");
+    grad.addColorStop(0.75, "rgba(0, 0, 0, 0.92)");
+    grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    const step = strokeCounterRef.current;
+    for (let j = 0; j < 3; j++) {
+      const ang = ((step * 53 + j * 115) % 360) * (Math.PI / 180);
+      const ox = x + Math.cos(ang) * (radius * 0.55);
+      const oy = y + Math.sin(ang) * (radius * 0.55);
+      ctx.fillStyle = "rgba(0,0,0,0.65)";
       ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.arc(ox, oy, 7 + (j % 3) * 2, 0, Math.PI * 2);
       ctx.fill();
+    }
 
-      // Tiny jagged satellite scrapes along brush rim
-      const step = strokeCounterRef.current;
-      for (let j = 0; j < 3; j++) {
-        const ang = ((step * 53 + j * 115) % 360) * (Math.PI / 180);
-        const ox = x + Math.cos(ang) * (radius * 0.55);
-        const oy = y + Math.sin(ang) * (radius * 0.55);
-        ctx.fillStyle = "rgba(0,0,0,0.65)";
-        ctx.beginPath();
-        ctx.arc(ox, oy, 7 + (j % 3) * 2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.restore();
-    },
-    []
-  );
+    ctx.restore();
+  }, []);
 
   const scratchTo = useCallback(
     (x: number, y: number) => {
@@ -431,11 +410,8 @@ export function ScratchDateReveal({
         <div className="flex items-center justify-between px-1">
           <div className="w-7" />
           <div className="text-center">
-            <p className="font-script text-[2.2rem] leading-tight text-[#8B1E2B]">
-              Shubh Muhurat
-            </p>
-            <h2 className="font-cursive text-xl font-bold text-[#3B1814]">
-              Save The Dates
+            <h2 className="font-script text-[2.2rem] leading-tight text-[#8B1E2B]">
+              Scratch To Reveal
             </h2>
           </div>
           {revealed ? (
@@ -459,53 +435,28 @@ export function ScratchDateReveal({
           <LotusDivider tone="gold" />
         </div>
 
-        {/* Recessed Scratch Card Container */}
+        {/* Recessed Scratch Card Container (Shadi Date Only) */}
         <div
           ref={containerRef}
           className="relative h-[184px] w-full overflow-hidden rounded-2xl border-2 border-[#C69749]/60 bg-gradient-to-br from-[#FFFDF7] via-[#FBF0DA] to-[#F4DFBA] shadow-[inset_0_3px_12px_rgba(92,50,18,0.16)]"
         >
-          {/* Underlying Revealed Dates Layer */}
-          <div className="grid h-full grid-cols-2 divide-x divide-[#C69749]/35">
-            <button
-              type="button"
-              onClick={() => revealed && onSelectCeremony("haldi")}
-              disabled={!revealed}
-              className="flex flex-col items-center justify-center px-2 py-3 text-center transition hover:bg-[#FDE68A]/20 disabled:cursor-default"
-            >
-              <span className="font-cursive text-base font-bold text-[#B45309]">
-                Haldi &amp; Mehendi
-              </span>
-              <span className="mt-0.5 font-display text-4xl leading-none font-bold text-[#4D1219]">
-                25
-              </span>
-              <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#78350F]">
-                Jan 2027 · Mon
-              </span>
-              <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#FFF4D6] px-2.5 py-0.5 text-[10px] font-semibold text-[#92400E]">
-                <CalendarHeart className="h-3 w-3" /> 2 PM · 7 PM
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => revealed && onSelectCeremony("wedding")}
-              disabled={!revealed}
-              className="flex flex-col items-center justify-center px-2 py-3 text-center transition hover:bg-[#8B1E2B]/5 disabled:cursor-default"
-            >
-              <span className="font-cursive text-base font-bold text-[#8B1E2B]">
-                Shadi
-              </span>
-              <span className="mt-0.5 font-display text-4xl leading-none font-bold text-[#4D1219]">
-                27
-              </span>
-              <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#6F1722]">
-                Jan 2027 · Wed
-              </span>
-              <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#6F1722] px-2.5 py-0.5 text-[10px] font-semibold text-[#FAF4EA]">
-                <CalendarHeart className="h-3 w-3 text-[#F4D793]" /> 8 PM onwards
-              </span>
-            </button>
-          </div>
+          {/* Underlying Revealed Shadi Date */}
+          <button
+            type="button"
+            onClick={() => revealed && onSelectShadi()}
+            disabled={!revealed}
+            className="flex h-full w-full flex-col items-center justify-center px-4 py-3 text-center transition hover:bg-[#8B1E2B]/5 disabled:cursor-default"
+          >
+            <span className="font-cursive text-xl font-bold text-[#8B1E2B]">
+              You Are Invited
+            </span>
+            <span className="mt-1 font-display text-5xl leading-none font-bold text-[#4D1219]">
+              27
+            </span>
+            <span className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#6F1722]">
+              January 2027 · Wednesday
+            </span>
+          </button>
 
           {/* Interactive Brushed Gold Foil Canvas */}
           <canvas
@@ -515,11 +466,10 @@ export function ScratchDateReveal({
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
             aria-label="Gold foil scratch surface"
-            className={`absolute inset-0 h-full w-full touch-none select-none transition-all duration-700 ${
-              revealed
-                ? "pointer-events-none scale-105 opacity-0"
-                : "cursor-crosshair opacity-100"
-            }`}
+            className={`absolute inset-0 h-full w-full touch-none select-none transition-all duration-700 ${revealed
+              ? "pointer-events-none scale-105 opacity-0"
+              : "cursor-crosshair opacity-100"
+              }`}
           />
 
           {/* Metallic Specular Glint Sweep (before revealed) */}
@@ -536,7 +486,7 @@ export function ScratchDateReveal({
           {!revealed && !hasInteracted && (
             <motion.div
               aria-hidden="true"
-              animate={{ x: [28, 120, 220, 140, 28], opacity: [0.35, 0.9, 0.35] }}
+              animate={{ x: [40, 140, 240, 140, 40], opacity: [0.35, 0.9, 0.35] }}
               transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
               className="pointer-events-none absolute top-1/2 -translate-y-1/2"
             >
@@ -550,6 +500,22 @@ export function ScratchDateReveal({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 h-full w-full"
           />
+        </div>
+
+        {/* Same fixed slot below card; fades in smoothly only after scratching */}
+        <div className="mt-3 flex h-7 items-center justify-center">
+          <motion.p
+            initial={false}
+            animate={{
+              opacity: revealed ? 1 : 0,
+              y: revealed ? 0 : 4,
+            }}
+            transition={{ duration: 0.75, ease: "easeOut" }}
+            aria-hidden={!revealed}
+            className="text-center font-cursive text-xl font-bold text-[#3B1814]"
+          >
+            Save The Date
+          </motion.p>
         </div>
       </motion.div>
     </section>

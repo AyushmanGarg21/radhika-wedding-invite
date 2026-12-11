@@ -16,7 +16,6 @@ export interface Ceremony {
   isoStart: string;
   isoEnd: string;
   title: string;
-  hindiTag: string;
   tagline: string;
   timeRange: string;
   venueName: string;
@@ -45,11 +44,10 @@ export const WEDDING_DATA = {
   groom: "Sandeep",
   monogram: "R & S",
   title: "Radhika & Sandeep — Wedding Invitation",
-  subtitle: "Haldi & Mehendi on 25th Jan · Shadi on 27th Jan 2027",
-  invocation: "|| श्री गणेशाय नमः ||",
+  subtitle: "Haldi & Mehendi on 25th Jan · Wedding on 27th Jan 2027",
   blessingsLine: "With the blessings of our parents, elders & loved ones",
   invitationNote:
-    "Together with our families, we joyfully invite you to celebrate the sacred union of our hearts — from sunlit Haldi & Mehendi festivities to starlit vows of Shadi.",
+    "Together with our families, we joyfully invite you to celebrate the sacred union of our hearts — from sunlit Haldi & Mehendi festivities to starlit vows of the Wedding.",
   coupleStoryCaption:
     "Two souls, endless laughter, and a lifetime of togetherness beginning this January.",
   venueShort: "Ambernath East · Bhandup West, Mumbai",
@@ -67,7 +65,6 @@ export const WEDDING_DATA = {
       isoStart: "2027-01-25T14:00:00+05:30",
       isoEnd: "2027-01-25T23:00:00+05:30",
       title: "Haldi & Mehendi",
-      hindiTag: "शुभ हल्दी व मेहंदी",
       tagline: "Golden turmeric blessings by day & henna melodies by evening",
       timeRange: "Haldi 2:00 PM · Mehendi 7:00 PM",
       venueName: "JP Symphony",
@@ -99,8 +96,7 @@ export const WEDDING_DATA = {
       fullDateLabel: "Wednesday, 27th January 2027",
       isoStart: "2027-01-27T20:00:00+05:30",
       isoEnd: "2027-01-28T02:00:00+05:30",
-      title: "Shadi — The Wedding",
-      hindiTag: "शुभ विवाह",
+      title: "The Wedding",
       tagline: "Sacred vows under the starlit mandap & grand wedding celebration",
       timeRange: "8:00 PM onwards",
       venueName: "Crystal Lawn",
@@ -113,7 +109,7 @@ export const WEDDING_DATA = {
       schedule: [
         {
           time: "8:00 PM onwards",
-          title: "Shadi & Baraat Swagat",
+          title: "Wedding & Baraat Swagat",
           subtitle: "Royal procession welcome & joyful family milni",
         },
         {

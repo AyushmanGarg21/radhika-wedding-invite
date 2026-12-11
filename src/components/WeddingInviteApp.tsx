@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Lock, Volume2, VolumeX } from "lucide-react";
-import { WEDDING_DATA, type CeremonyId } from "@/data/wedding";
+import { WEDDING_DATA } from "@/data/wedding";
 import { weddingAudio } from "@/lib/audio";
 import { ButterflyLayer } from "./ButterflyLayer";
 import { CeremoniesSection } from "./CeremoniesSection";
@@ -21,7 +21,6 @@ export function WeddingInviteApp() {
   const [datesRevealed, setDatesRevealed] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [burstCount, setBurstCount] = useState(0);
-  const [selectedCeremony, setSelectedCeremony] = useState<CeremonyId>("haldi");
 
   const triggerBurst = useCallback(() => {
     setBurstCount((c) => c + 1);
@@ -45,16 +44,6 @@ export function WeddingInviteApp() {
   };
 
   const handleJumpToSection = useCallback((id: string) => {
-    if (id === "haldi" || id === "wedding") {
-      setSelectedCeremony(id);
-      window.setTimeout(() => {
-        document.getElementById("ceremonies")?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }, 60);
-      return;
-    }
     document.getElementById(id)?.scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -142,7 +131,7 @@ export function WeddingInviteApp() {
               triggerBurst();
             }}
             onReset={() => setDatesRevealed(false)}
-            onSelectCeremony={(id) => handleJumpToSection(id)}
+            onSelectShadi={() => handleJumpToSection("wedding")}
           />
 
           {/* Visual lock seal at bottom of page until card is scratched */}
@@ -177,10 +166,7 @@ export function WeddingInviteApp() {
 
                 <CountdownSection />
                 <CoupleSection />
-                <CeremoniesSection
-                  selectedCeremony={selectedCeremony}
-                  onSelectCeremony={setSelectedCeremony}
-                />
+                <CeremoniesSection />
                 <HonoredGuestSection />
 
                 <footer className="mt-2 px-6 pb-8 pt-2 text-center">

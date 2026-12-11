@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { WEDDING_DATA, type CeremonyId } from "@/data/wedding";
+import { WEDDING_DATA } from "@/data/wedding";
 
 interface TimeLeft {
   days: number;
@@ -25,19 +25,18 @@ function calculateRemaining(targetIso: string): TimeLeft {
 }
 
 export function CountdownSection() {
-  const [target, setTarget] = useState<CeremonyId>("haldi");
+  const shadiCeremony =
+    WEDDING_DATA.ceremonies.find((c) => c.id === "wedding") ??
+    WEDDING_DATA.ceremonies[1];
+
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
-  const selectedCeremony =
-    WEDDING_DATA.ceremonies.find((c) => c.id === target) ??
-    WEDDING_DATA.ceremonies[0];
-
   useEffect(() => {
-    const update = () => setTimeLeft(calculateRemaining(selectedCeremony.isoStart));
+    const update = () => setTimeLeft(calculateRemaining(shadiCeremony.isoStart));
     update();
     const id = window.setInterval(update, 1000);
     return () => window.clearInterval(id);
-  }, [selectedCeremony.isoStart]);
+  }, [shadiCeremony.isoStart]);
 
   const boxes = [
     { label: "Days", value: timeLeft ? String(timeLeft.days).padStart(2, "0") : "--" },
@@ -62,36 +61,8 @@ export function CountdownSection() {
         />
 
         <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#F2CB78]">
-          Counting Down The Moments
+          Counting Down To Wedding
         </p>
-
-        {/* Ceremony Target Toggle */}
-        <div className="mx-auto mt-3 inline-flex rounded-full border border-[#E5C37B]/25 bg-[#360910]/80 p-1">
-          {WEDDING_DATA.ceremonies.map((ceremony) => {
-            const active = ceremony.id === target;
-            return (
-              <button
-                key={ceremony.id}
-                type="button"
-                onClick={() => setTarget(ceremony.id)}
-                className={`relative rounded-full px-4 py-1.5 text-[11px] font-semibold transition-colors ${
-                  active ? "text-[#4A0E17]" : "text-[#F3DFB8]/80 hover:text-white"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="countdown-pill"
-                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#F4D793] to-[#E5B85B]"
-                  />
-                )}
-                <span className="relative z-10">
-                  {ceremony.id === "haldi" ? "Haldi & Mehendi" : "Shadi"}
-                </span>
-              </button>
-            );
-          })}
-        </div>
 
         {/* Countdown Grid */}
         <div className="mt-4 grid grid-cols-4 gap-2.5">
@@ -121,8 +92,8 @@ export function CountdownSection() {
 
         <p className="mt-3 font-cursive text-base text-[#F2DFC0]/90">
           {timeLeft?.isPast
-            ? `Celebrations for ${selectedCeremony.title} are underway!`
-            : `Until ${selectedCeremony.title}`}
+            ? "Wedding celebrations are underway!"
+            : `${shadiCeremony.fullDateLabel} · ${shadiCeremony.timeRange}`}
         </p>
       </div>
     </motion.section>

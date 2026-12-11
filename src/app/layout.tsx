@@ -37,13 +37,13 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Radhika & Sandeep | Shubh Vivah — Jan 25 & 27, 2027",
+  title: "Radhika & Sandeep | Wedding Invitation — Jan 25 & 27, 2027",
   description:
-    "You are warmly invited to celebrate the wedding of Radhika & Sandeep. Haldi & Mehendi on January 25, 2027 at JP Symphony, Ambernath East and Shadi on January 27, 2027 at Crystal Lawn, Bhandup West, Mumbai.",
+    "You are warmly invited to celebrate the wedding of Radhika & Sandeep. Haldi & Mehendi on January 25, 2027 at JP Symphony, Ambernath East and Wedding on January 27, 2027 at Crystal Lawn, Bhandup West, Mumbai.",
   openGraph: {
     title: "Radhika & Sandeep — Wedding Invitation",
     description:
-      "Haldi (2:00 PM) & Mehendi (7:00 PM) on 25th Jan at JP Symphony · Shadi (8:00 PM) on 27th Jan 2027 at Crystal Lawn, Mumbai",
+      "Haldi (2:00 PM) & Mehendi (7:00 PM) on 25th Jan at JP Symphony · Wedding (8:00 PM) on 27th Jan 2027 at Crystal Lawn, Mumbai",
     type: "website",
   },
 };

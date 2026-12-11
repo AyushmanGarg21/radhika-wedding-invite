@@ -142,12 +142,9 @@ export function InvitationCover({
       {/* Center Seam Invitation Header */}
       <div
         data-cover="header"
-        className="pointer-events-none absolute inset-x-0 top-[14%] z-10 flex flex-col items-center text-center"
+        className="pointer-events-none absolute inset-x-0 top-[15%] z-10 flex flex-col items-center text-center"
       >
-        <p className="text-[10px] font-medium tracking-[0.22em] text-[#7D4B3D]/85">
-          {WEDDING_DATA.invocation}
-        </p>
-        <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#6E564B]/85">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#6E564B]/85">
           Wedding Invitation
         </p>
       </div>

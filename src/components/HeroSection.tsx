@@ -52,15 +52,6 @@ export function HeroSection({
           <MandalaCrest className="h-44 w-44" color="#C69749" opacity={0.45} />
         </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="relative text-[11px] font-semibold tracking-[0.22em] text-[#8B1E2B]"
-        >
-          {WEDDING_DATA.invocation}
-        </motion.p>
-
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -68,7 +59,7 @@ export function HeroSection({
           className="relative mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#C69749]/40 bg-[#FFFBF2]/90 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#7A5420] shadow-sm backdrop-blur-sm"
         >
           <Sparkles className="h-3 w-3 text-[#E59A14]" />
-          Shubh Vivah
+          Wedding Invitation
         </motion.div>
 
         <motion.div

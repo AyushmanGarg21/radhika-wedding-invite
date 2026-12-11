@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Heart, MapPin, Share2 } from "lucide-react";
+import { Heart, MapPin, Navigation, Share2 } from "lucide-react";
 import { WEDDING_DATA } from "@/data/wedding";
 import { LotusDivider, MandalaCrest } from "./Ornaments";
 
@@ -12,7 +12,7 @@ export function HonoredGuestSection() {
   const handleShareInvite = async () => {
     const shareData = {
       title: WEDDING_DATA.title,
-      text: "You're invited to Radhika & Sandeep's wedding celebrations — Haldi & Mehendi on 25th Jan at JP Symphony, Ambernath East & Shadi on 27th Jan 2027 at Crystal Lawn, Mumbai!",
+      text: "You're invited to Radhika & Sandeep's wedding celebrations — Haldi & Mehendi on 25th Jan at JP Symphony, Ambernath East & Wedding on 27th Jan 2027 at Crystal Lawn, Mumbai!",
       url: window.location.href,
     };
 
@@ -60,25 +60,42 @@ export function HonoredGuestSection() {
         </p>
 
         <div className="mt-4 space-y-2.5 text-left">
-          {WEDDING_DATA.ceremonies.map((ceremony) => (
-            <div
-              key={ceremony.id}
-              className="rounded-2xl border border-[#C69749]/35 bg-white/75 px-3.5 py-2.5 text-xs text-[#4D1219]"
-            >
-              <div className="flex items-center justify-between gap-2 font-semibold">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#8B1E2B]" />
-                  {ceremony.venueName}
-                </span>
-                <span className="font-cursive text-sm font-bold text-[#92400E]">
-                  {ceremony.id === "haldi" ? "Haldi & Mehendi" : "Shadi"}
-                </span>
+          {WEDDING_DATA.ceremonies.map((ceremony) => {
+            const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${ceremony.mapQuery}`;
+            return (
+              <div
+                key={ceremony.id}
+                className="flex items-center justify-between gap-3 rounded-2xl border border-[#C69749]/35 bg-white/75 px-3.5 py-2.5 text-xs text-[#4D1219]"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2 font-semibold">
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-[#8B1E2B]" />
+                      {ceremony.venueName}
+                    </span>
+                    <span className="font-cursive text-sm font-bold text-[#92400E]">
+                      {ceremony.id === "haldi" ? "Haldi & Mehendi" : "Wedding"}
+                    </span>
+                  </div>
+                  <p className="mt-1 pl-5 text-[11px] leading-relaxed text-[#65473E]">
+                    {ceremony.venueAddress}
+                  </p>
+                </div>
+
+                {/* Icon-only Google Maps redirection */}
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${ceremony.venueName} on Google Maps`}
+                  title={`Directions to ${ceremony.venueName}`}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#C69749]/45 bg-[#FAF4EA] text-[#8B1E2B] shadow-sm transition hover:bg-[#FFF4D6] active:scale-90"
+                >
+                  <Navigation className="h-4 w-4" />
+                </a>
               </div>
-              <p className="mt-1 pl-5 text-[11px] leading-relaxed text-[#65473E]">
-                {ceremony.venueAddress}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="mt-4 flex flex-col items-center gap-2">
