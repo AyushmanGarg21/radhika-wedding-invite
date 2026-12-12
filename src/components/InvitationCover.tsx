@@ -97,7 +97,7 @@ export function InvitationCover({
         </svg>
 
         <div className="pointer-events-none absolute right-6 top-[26%] flex h-20 -translate-y-1/2 items-center">
-          <span className="font-display text-6xl font-light tracking-wide text-[#7E675C]/85">
+          <span className="px-1 font-script text-6xl font-normal text-[#8B1E2B]/80">
             R
           </span>
         </div>
@@ -133,7 +133,7 @@ export function InvitationCover({
         </svg>
 
         <div className="pointer-events-none absolute left-6 top-[26%] flex h-20 -translate-y-1/2 items-center">
-          <span className="font-script text-6xl font-normal text-[#8B1E2B]/80">
+          <span className="px-1 font-script text-6xl font-normal text-[#8B1E2B]/80">
             S
           </span>
         </div>
